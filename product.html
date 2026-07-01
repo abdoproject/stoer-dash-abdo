@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تفاصيل المنتج</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/product.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <a href="index.html" style="display:flex;align-items:center;gap:10px">
+        <img id="site-logo" src="images/logo-placeholder.png" alt="شعار المتجر" onerror="this.style.display='none'; document.getElementById('logo-text').style.display='block'"/>
+        <span id="logo-text" class="logo-text" style="display:none">متجري</span>
+      </a>
+    </div>
+    <ul class="nav-links-desktop" id="nav-links-desktop">
+      <li><a href="index.html#home" class="nav-link">الرئيسية</a></li>
+      <li><a href="index.html#products" class="nav-link active">المنتجات</a></li>
+      <li><a href="index.html#packages" class="nav-link">الباقات</a></li>
+      <li><a href="index.html#categories" class="nav-link">الأقسام</a></li>
+      <li><a href="index.html#contact" class="nav-link">تواصل معنا</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-track-order" id="btn-track-order" onclick="openTrackModal()">
+        <i class="fas fa-search"></i> تتبع طلبي
+      </button>
+      <button class="cart-btn" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <div class="auth-buttons" id="auth-buttons">
+        <a href="login.html" class="btn-login">تسجيل الدخول</a>
+        <a href="register.html" class="btn-register">إنشاء حساب</a>
+      </div>
+      <div class="user-menu" id="user-menu" style="display:none">
+        <button class="user-btn" onclick="toggleUserMenu()">
+          <i class="fas fa-user-circle"></i>
+          <span id="user-name-display">مرحباً</span>
+        </button>
+        <div class="user-dropdown" id="user-dropdown">
+          <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a>
+        </div>
+      </div>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <!-- ===== MOBILE TOP BAR ===== -->
+  <div class="mobile-bar" id="mobile-bar">
+    <button class="mobile-menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+    <div class="mobile-bar-logo">
+      <img id="site-logo-mobile" src="images/logo-placeholder.png" alt="شعار المتجر" style="display:none"/>
+      <span id="logo-text-mobile" class="logo-text">متجري</span>
+    </div>
+    <button class="mobile-cart-btn" onclick="toggleCart()">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="mobile-cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav-links-overlay" id="nav-links-overlay" onclick="toggleMenu()"></div>
+<ul class="nav-links" id="nav-links">
+  <li class="nav-links-mobile-head-wrap">
+    <div class="nav-links-mobile-head">
+      <div class="nav-mobile-user">
+        <i class="fas fa-user-circle"></i>
+        <span id="user-name-display-mobile">زائر</span>
+      </div>
+      <button class="nav-mobile-close" onclick="toggleMenu()"><i class="fas fa-times"></i></button>
+    </div>
+  </li>
+  <li><a href="index.html#home" class="nav-link">الرئيسية</a></li>
+  <li><a href="index.html#products" class="nav-link">المنتجات</a></li>
+  <li><a href="index.html#packages" class="nav-link">الباقات</a></li>
+  <li><a href="index.html#categories" class="nav-link">الأقسام</a></li>
+  <li><a href="index.html#contact" class="nav-link">تواصل معنا</a></li>
+  <li class="nav-mobile-only">
+    <button class="btn-track-order full-width" onclick="openTrackModal()"><i class="fas fa-search"></i> تتبع طلبي</button>
+  </li>
+  <li class="nav-mobile-only nav-mobile-auth" id="nav-mobile-auth-guest">
+    <a href="login.html" class="btn-login full-width">تسجيل الدخول</a>
+    <a href="register.html" class="btn-register full-width">إنشاء حساب</a>
+  </li>
+  <li class="nav-mobile-only" id="nav-mobile-auth-user" style="display:none">
+    <a href="#" onclick="logout()" class="btn-login full-width"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a>
+  </li>
+</ul>
+
+<!-- Hidden containers so the shared app.js (cart/auth/nav/products data) keeps
+     working exactly as on the homepage, without duplicating that logic here. -->
+<div style="display:none" aria-hidden="true">
+  <div id="slider-container"></div>
+  <div id="slider-dots"></div>
+  <div id="categories-grid"></div>
+  <div id="products-filter"></div>
+  <div id="products-grid"></div>
+  <div id="packages-grid"></div>
+</div>
+
+<!-- ===== BREADCRUMB ===== -->
+<div class="product-breadcrumb">
+  <div class="container">
+    <a href="index.html">الرئيسية</a>
+    <i class="fas fa-chevron-left"></i>
+    <a href="index.html#products">المنتجات</a>
+    <i class="fas fa-chevron-left"></i>
+    <span id="breadcrumb-product-name">...</span>
+  </div>
+</div>
+
+<!-- ===== PRODUCT DETAIL ===== -->
+<section class="product-detail-section">
+  <div class="container">
+    <div id="product-detail-loading" class="product-loading">
+      <i class="fas fa-spinner fa-spin"></i> جاري تحميل المنتج...
+    </div>
+    <div id="product-detail-content" class="product-detail-grid" style="display:none">
+      <!-- ===== GALLERY ===== -->
+      <div class="product-gallery">
+        <div class="gallery-main">
+          <img id="gallery-main-img" src="images/product-placeholder.png" alt="" onerror="this.src='images/product-placeholder.png'"/>
+        </div>
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+      </div>
+
+      <!-- ===== INFO ===== -->
+      <div class="product-detail-info">
+        <div class="pd-category" id="pd-category"></div>
+        <h1 class="pd-name" id="pd-name"></h1>
+        <div class="pd-rating" id="pd-rating"></div>
+        <div class="pd-price-row">
+          <span class="pd-price" id="pd-price"></span>
+          <span class="pd-old-price" id="pd-old-price"></span>
+          <span class="pd-discount-badge" id="pd-discount-badge" style="display:none"></span>
+        </div>
+        <div class="pd-stock" id="pd-stock"></div>
+        <div class="pd-divider"></div>
+        <div class="pd-desc" id="pd-desc"></div>
+        <div class="pd-divider"></div>
+        <div class="pd-qty-row">
+          <label>الكمية:</label>
+          <div class="qty-controls">
+            <button onclick="changeDetailQty(-1)"><i class="fas fa-minus"></i></button>
+            <span id="pd-qty">1</span>
+            <button onclick="changeDetailQty(1)"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+        <div class="pd-actions">
+          <button class="btn-add-to-cart-pd" id="pd-add-btn" onclick="addDetailToCart()">
+            <i class="fas fa-cart-plus"></i> أضف إلى السلة
+          </button>
+          <button class="btn-buy-now-pd" onclick="buyNowDetail()">
+            <i class="fas fa-bolt"></i> اشترِ الآن
+          </button>
+        </div>
+        <div class="pd-perks">
+          <div class="pd-perk"><i class="fas fa-truck"></i> توصيل سريع لجميع المدن</div>
+          <div class="pd-perk"><i class="fas fa-shield-alt"></i> منتج أصلي 100%</div>
+          <div class="pd-perk"><i class="fas fa-undo"></i> إمكانية الإرجاع والاستبدال</div>
+        </div>
+      </div>
+    </div>
+    <div id="product-not-found" class="product-loading" style="display:none">
+      <i class="fas fa-box-open"></i>
+      <p>لم يتم العثور على هذا المنتج</p>
+      <a href="index.html#products" class="btn-primary" style="margin-top:16px">تصفح المنتجات</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RELATED PRODUCTS ===== -->
+<section class="related-section" id="related-section" style="display:none">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">منتجات ذات صلة</h2>
+      <p class="section-subtitle">قد يعجبك أيضاً</p>
+    </div>
+    <div class="related-grid" id="related-grid"></div>
+  </div>
+</section>
+
+<!-- ===== CART SIDEBAR ===== -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h3><i class="fas fa-shopping-cart"></i> سلة المشتريات</h3>
+    <button onclick="toggleCart()" class="close-cart"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="empty-cart">
+      <i class="fas fa-shopping-basket"></i>
+      <p>سلتك فارغة</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-coupon">
+      <input type="text" id="coupon-input" placeholder="كود الكوبون" />
+      <button onclick="applyCoupon()" class="btn-coupon">تطبيق</button>
+    </div>
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>المجموع الفرعي:</span>
+        <span id="subtotal">0 ر.س</span>
+      </div>
+      <div class="summary-row discount-row" id="discount-row" style="display:none">
+        <span>الخصم:</span>
+        <span id="discount-amount" class="discount-text">0 ر.س</span>
+      </div>
+      <div class="summary-row total-row">
+        <span>الإجمالي:</span>
+        <span id="cart-total">0 ر.س</span>
+      </div>
+    </div>
+    <button class="btn-checkout" onclick="goToCheckout()">إتمام الطلب <i class="fas fa-arrow-left"></i></button>
+  </div>
+</div>
+
+<!-- ===== TRACK ORDER MODAL ===== -->
+<div class="modal-overlay" id="track-modal-overlay" onclick="closeTrackModal()"></div>
+<div class="modal track-modal" id="track-modal">
+  <div class="modal-header">
+    <h3><i class="fas fa-search"></i> تتبع طلبك</h3>
+    <button onclick="closeTrackModal()" class="close-modal"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="modal-body">
+    <p class="modal-desc">أدخل كود الطلب الذي حصلت عليه عند إتمام الشراء</p>
+    <div class="track-input-group">
+      <input type="text" id="track-code-input" placeholder="مثال: A647C5" maxlength="10" />
+      <button onclick="trackOrder()" class="btn-track">
+        <i class="fas fa-search"></i> تتبع
+      </button>
+    </div>
+    <div class="track-result" id="track-result" style="display:none"></div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img id="footer-logo" src="images/logo-placeholder.png" alt="شعار" onerror="this.style.display='none'"/>
+        <p>متجرنا الإلكتروني - نوفر لك أفضل المنتجات بأعلى جودة وأفضل الأسعار.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="index.html#home">الرئيسية</a></li>
+          <li><a href="index.html#products">المنتجات</a></li>
+          <li><a href="index.html#packages">الباقات</a></li>
+          <li><a href="login.html">تسجيل الدخول</a></li>
+          <li><a href="register.html">إنشاء حساب</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>تواصل معنا</h4>
+        <p><i class="fas fa-envelope"></i> info@mystore.com</p>
+        <p><i class="fas fa-phone"></i> +966 50 000 0000</p>
+        <p><i class="fas fa-map-marker-alt"></i> المملكة العربية السعودية</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 متجري الإلكتروني. جميع الحقوق محفوظة.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== TOAST NOTIFICATION ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== SCRIPTS ===== -->
+<script type="module" src="js/app.js"></script>
+<script type="module" src="js/product.js"></script>
+</body>
+</html>

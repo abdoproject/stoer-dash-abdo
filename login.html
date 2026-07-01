@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>تسجيل الدخول - متجري</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/auth.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="auth-page">
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <a href="index.html" class="auth-logo">
+        <img id="auth-logo" src="images/logo-placeholder.png" alt="شعار" onerror="this.style.display='none';document.getElementById('auth-logo-text').style.display='block'"/>
+        <span id="auth-logo-text" style="display:none;font-size:1.8rem;font-weight:900;background:linear-gradient(135deg,#6c63ff,#ff6584);-webkit-background-clip:text;-webkit-text-fill-color:transparent">متجري</span>
+      </a>
+      <h2>تسجيل الدخول</h2>
+      <p>مرحباً بعودتك! أدخل بياناتك للمتابعة</p>
+    </div>
+    <form class="auth-form" id="login-form" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+        <input type="email" id="email" placeholder="example@email.com" required/>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> كلمة المرور</label>
+        <div class="input-password">
+          <input type="password" id="password" placeholder="كلمة المرور" required/>
+          <button type="button" onclick="togglePassword('password')"><i class="fas fa-eye"></i></button>
+        </div>
+      </div>
+      <div class="form-error" id="form-error" style="display:none"></div>
+      <button type="submit" class="btn-auth" id="submit-btn">
+        <span id="btn-text">تسجيل الدخول</span>
+        <span id="btn-loader" style="display:none"><i class="fas fa-spinner fa-spin"></i></span>
+      </button>
+    </form>
+    <div class="auth-footer">
+      <p>ليس لديك حساب؟ <a href="register.html">إنشاء حساب جديد</a></p>
+    </div>
+  </div>
+  <div class="auth-bg">
+    <div class="auth-bg-content">
+      <h2>مرحباً بعودتك</h2>
+      <p>سجّل دخولك للوصول إلى حسابك وطلباتك</p>
+      <div class="auth-features">
+        <div class="auth-feature"><i class="fas fa-history"></i><span>تتبع طلباتك</span></div>
+        <div class="auth-feature"><i class="fas fa-heart"></i><span>قائمة المفضلة</span></div>
+        <div class="auth-feature"><i class="fas fa-percent"></i><span>كوبونات حصرية</span></div>
+        <div class="auth-feature"><i class="fas fa-bell"></i><span>إشعارات العروض</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/auth.js"></script>
+</body>
+</html>

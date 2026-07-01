@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>إتمام الطلب - متجري</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/checkout.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<!-- NAVBAR MINI -->
+<nav class="navbar-mini">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <img id="site-logo" src="images/logo-placeholder.png" alt="شعار" onerror="this.style.display='none';document.getElementById('logo-text').style.display='block'"/>
+      <span id="logo-text" class="logo-text" style="display:none">متجري</span>
+    </a>
+    <div class="checkout-steps">
+      <div class="step active"><span>1</span> معلومات الطلب</div>
+      <div class="step-divider"></div>
+      <div class="step" id="step2-indicator"><span>2</span> تأكيد الطلب</div>
+    </div>
+  </div>
+</nav>
+
+<div class="checkout-page">
+  <!-- ORDER FORM -->
+  <div class="checkout-form-section" id="checkout-step-1">
+    <h2 class="checkout-title"><i class="fas fa-clipboard-list"></i> معلومات الطلب</h2>
+    <form id="checkout-form" onsubmit="submitOrder(event)">
+      <div class="form-section">
+        <h3 class="form-section-title"><i class="fas fa-user"></i> البيانات الشخصية</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>الاسم الكامل *</label>
+            <input type="text" id="customer-name" placeholder="أدخل اسمك الكامل" required/>
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف *</label>
+            <input type="tel" id="customer-phone" placeholder="+966 50 000 0000" required/>
+          </div>
+          <div class="form-group full-width">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="customer-email" placeholder="example@email.com"/>
+          </div>
+        </div>
+      </div>
+      <div class="form-section">
+        <h3 class="form-section-title"><i class="fas fa-map-marker-alt"></i> عنوان التوصيل</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>المدينة *</label>
+            <input type="text" id="city" placeholder="المدينة" required/>
+          </div>
+          <div class="form-group">
+            <label>الحي</label>
+            <input type="text" id="district" placeholder="الحي"/>
+          </div>
+          <div class="form-group full-width">
+            <label>العنوان التفصيلي *</label>
+            <textarea id="address" placeholder="الشارع، رقم المبنى، الطابق..." rows="3" required></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="form-section">
+        <h3 class="form-section-title"><i class="fas fa-sticky-note"></i> ملاحظات إضافية</h3>
+        <textarea id="notes" placeholder="أي ملاحظات خاصة بطلبك..." rows="3"></textarea>
+      </div>
+      <button type="submit" class="btn-submit-order" id="submit-order-btn">
+        <span id="submit-text"><i class="fas fa-check-circle"></i> إتمام الطلب</span>
+        <span id="submit-loader" style="display:none"><i class="fas fa-spinner fa-spin"></i> جاري المعالجة...</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- ORDER SUMMARY -->
+  <div class="checkout-summary">
+    <h3 class="summary-title"><i class="fas fa-receipt"></i> ملخص الطلب</h3>
+    <div id="order-items-list"></div>
+    <div class="summary-totals">
+      <div class="summary-row"><span>المجموع الفرعي:</span><span id="summary-subtotal">0 ر.س</span></div>
+      <div class="summary-row discount-row" id="summary-discount-row" style="display:none">
+        <span>الخصم:</span><span id="summary-discount" class="discount-text">0 ر.س</span>
+      </div>
+      <div class="summary-row total-row"><span>الإجمالي:</span><span id="summary-total">0 ر.س</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="success-overlay"></div>
+<div class="modal success-modal" id="success-modal">
+  <div class="success-content">
+    <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+    <h2>تم استلام طلبك بنجاح!</h2>
+    <p>شكراً لك على طلبك. يرجى حفظ كود الطلب التالي لتتبع حالة طلبك:</p>
+    <div class="order-code-display">
+      <span id="order-code-text">A647C5</span>
+      <button onclick="copyOrderCode()" class="btn-copy"><i class="fas fa-copy"></i> نسخ</button>
+    </div>
+    <p class="code-warning"><i class="fas fa-exclamation-triangle"></i> احتفظ بهذا الكود - ستحتاجه لتتبع طلبك</p>
+    <div class="success-actions">
+      <a href="index.html" class="btn-primary">العودة للمتجر</a>
+      <button onclick="trackThisOrder()" class="btn-track-now">تتبع طلبي الآن</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="js/checkout.js"></script>
+</body>
+</html>
